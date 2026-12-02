@@ -44,6 +44,42 @@ const parseTags = () => {
   }
 }
 
+// Event ids may contain commas (e.g.
+// "2025-06-27-The Perl & Raku Conference in Greenville, SC 2025"), so split
+// metadata lines at the field boundaries instead of at every comma.
+const METADATA_FIELD_SEPARATOR = /,(?=(?:attendees|recording):)/;
+
+// A recording value holds one or more entries separated by "|".
+// Each entry is "[label](url)" or a bare url.
+const parseRecordings = (value) => {
+  const entries = [];
+  for (const part of value.split('|')) {
+    const text = part.trim();
+    if (!text) continue;
+
+    const link = text.match(/^\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)$/);
+    if (link) {
+      entries.push({ label: link[1].trim(), url: link[2].trim() });
+    } else if (/^https?:\/\/[^,\s|]+$/.test(text)) {
+      entries.push({ label: '', url: text });
+    }
+  }
+
+  return entries;
+};
+
+const splitMetadataLine = (line) => {
+  const separatorIndex = line.search(METADATA_FIELD_SEPARATOR);
+  if (separatorIndex === -1) {
+    return { eventId: line.trim(), fields: [] };
+  }
+
+  return {
+    eventId: line.slice(0, separatorIndex).trim(),
+    fields: line.slice(separatorIndex + 1).split(METADATA_FIELD_SEPARATOR),
+  };
+};
+
 const parseMetadata = () => {
   try {
     const content = fs.readFileSync(METADATA_INPUT, 'utf8');
@@ -55,13 +91,37 @@ const parseMetadata = () => {
       const line = lines[i].trim();
       if (!line) continue;
 
-      const [eventId, attendeesPart] = line.split(',');
+      const { eventId, fields } = splitMetadataLine(line);
+      const metadata = {};
+      const recordings = [];
 
-      if (attendeesPart && attendeesPart.startsWith('attendees:')) {
-        const attendees = parseInt(attendeesPart.replace('attendees:', ''), 10);
-        if (!isNaN(attendees)) {
-          metadataMap.set(eventId, { attendees });
+      fields.forEach((part) => {
+        const separatorIndex = part.indexOf(':');
+        if (separatorIndex === -1) return;
+
+        const key = part.slice(0, separatorIndex).trim();
+        const value = part.slice(separatorIndex + 1).trim();
+
+        if (key === 'attendees') {
+          const attendees = parseInt(value, 10);
+          if (!isNaN(attendees)) {
+            metadata.attendees = attendees;
+          }
         }
+
+        if (key === 'recording' && value) {
+          recordings.push(...parseRecordings(value));
+        }
+      });
+
+      if (recordings.length > 0) {
+        metadata.recordings = recordings;
+        // Derived from the first entry; kept for existing consumers.
+        metadata.recording = recordings[0].url;
+      }
+
+      if (Object.keys(metadata).length > 0) {
+        metadataMap.set(eventId, metadata);
       }
     }
 
@@ -288,57 +348,61 @@ const extractCfp = (shieldCode) => {
   };
 };
 
-//main file parsing
-const mainContent = fs.readFileSync(MAIN_INPUT).toString();
-const currentConfs = extractConfs(mainContent, MAIN_INPUT);
+if (require.main === module) {
+  //main file parsing
+  const mainContent = fs.readFileSync(MAIN_INPUT).toString();
+  const currentConfs = extractConfs(mainContent, MAIN_INPUT);
 
-//archives parsing
-const archives = extractArchiveFiles(mainContent);
-const archiveConfs = archives.flatMap((archive) =>
-  extractConfs(fs.readFileSync(archive).toString(), archive)
-);
+  //archives parsing
+  const archives = extractArchiveFiles(mainContent);
+  const archiveConfs = archives.flatMap((archive) =>
+    extractConfs(fs.readFileSync(archive).toString(), archive)
+  );
 
-//tags parsing
-const tagsMap = parseTags();
+  //tags parsing
+  const tagsMap = parseTags();
 
-//metadata parsing
-const metadataMap = parseMetadata();
+  //metadata parsing
+  const metadataMap = parseMetadata();
 
-// CFP durations parsing
-const cfpDurationsMap = parseCfpDurations();
+  // CFP durations parsing
+  const cfpDurationsMap = parseCfpDurations();
 
-//aggregation and tags integration
-const allConfs = archiveConfs.concat(currentConfs).map((conf) => {
-  const eventId = generateEventId(conf);
-  const tags = tagsMap.get(eventId) || [];
-  const metadata = metadataMap.get(eventId) || {};
-  const cfpDurations = cfpDurationsMap.get(eventId);
+  //aggregation and tags integration
+  const allConfs = archiveConfs.concat(currentConfs).map((conf) => {
+    const eventId = generateEventId(conf);
+    const tags = tagsMap.get(eventId) || [];
+    const metadata = metadataMap.get(eventId) || {};
+    const cfpDurations = cfpDurationsMap.get(eventId);
 
-  return {
-    ...conf,
-    tags,
-    ...metadata,
-    cfp: cfpDurations ? { ...conf.cfp, durations: cfpDurations } : conf.cfp,
-  };
-});
+    return {
+      ...conf,
+      tags,
+      ...metadata,
+      cfp: cfpDurations ? { ...conf.cfp, durations: cfpDurations } : conf.cfp,
+    };
+  });
 
-try {
+  try {
     fs.writeFileSync(MAIN_OUTPUT, JSON.stringify(allConfs));
-} catch (error) {
+  } catch (error) {
     console.error("Error writing to file:", error);
+  }
+
+  const allCFPs = allConfs
+    .filter((conf) => conf.cfp.untilDate)
+    .map((conf) => ({
+      ...conf.cfp,
+      conf: {
+        name: conf.name,
+        date: conf.date,
+        hyperlink: conf.hyperlink,
+        status: conf.status,
+        location: conf.location,
+      },
+    }))
+    .sort((a, b) => a.untilDate - b.untilDate);
+  fs.writeFileSync(CFP_OUTPUT, JSON.stringify(allCFPs));
 }
 
-const allCFPs = allConfs
-  .filter((conf) => conf.cfp.untilDate)
-  .map((conf) => ({
-    ...conf.cfp,
-    conf: {
-      name: conf.name,
-      date: conf.date,
-      hyperlink: conf.hyperlink,
-      status: conf.status,
-      location: conf.location,
-    },
-  }))
-  .sort((a, b) => a.untilDate - b.untilDate);
-fs.writeFileSync(CFP_OUTPUT, JSON.stringify(allCFPs));
+module.exports = { parseRecordings, splitMetadataLine };

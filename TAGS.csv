@@ -775,7 +775,7 @@ event_id,tag1,tag2,tag3,tag4,tag5,tag6
 2025-10-08-MozCon,topic:seo,language:english
 2025-10-08-Apidays India 2025,topic:web-development,language:english
 2025-10-08-DevConf 2025,topic:web-development,language:english
-2025-10-08-PyCon Africa 2025 ,tech:python,language:english
+2025-10-08-PyCon Africa 2025,tech:python,language:english
 2025-10-09-KCD Warsaw 2025,tech:kubernetes,topic:cloud,language:english
 2025-10-09-DevCon #25 : informatique quantique,tech:quantum-computing,language:french
 2025-10-09-Forum PHP 2025,tech:php,language:french
@@ -1752,7 +1752,7 @@ event_id,tag1,tag2,tag3,tag4,tag5,tag6
 2026-03-11-PGConf India 2026,tech:postgres,tech:database,tech:conference,topic:databases,language:english
 2026-03-12-DrupalCamp NJ 2026,tech:drupal,tech:conference,topic:cms,language:english
 2026-03-14-Android Bangkok Conference 2026,tech:android,tech:mobile,tech:conference,topic:mobile,language:english
-2026-03-16-AI Conference,tech:ai,tech:conference,topic:ai,language:english
+2026-03-16-NVIDIA GTC 2026 - San Jose,tech:ai,tech:conference,topic:ai,language:english
 2026-03-16-QCon London,tech:software-development,tech:conference,topic:programming,language:english
 2026-03-16-Programming 2026,tech:programming,tech:conference,topic:programming,language:german
 2026-03-17-JavaOne,tech:java,tech:conference,topic:programming,language:english
@@ -2996,7 +2996,7 @@ event_id,tag1,tag2,tag3,tag4,tag5,tag6
 2026-06-24-AgentCon - Lincoln,tech:python,topic:data,topic:open-source,language:english
 2026-06-27-Global Fabric Community Tunisia,tech:python,topic:data,topic:open-source,language:english
 2026-06-27-AWS Community Day Brasil 2026 - Edição Centro-Oeste,tech:python,topic:data,topic:open-source,language:portuguese
-2026-06-29-AI Engineer World's Fair 2026,tech:python,topic:data,topic:open-source,language:english
+2026-06-29-AI Engineer World's Fair 2026,topic:ai,language:english
 2026-10-15-Longhorn PHP,topic:data,topic:open-source,language:english,topic:php
 2026-10-24-SQLSaturday - Minnesota 2026,tech:python,topic:data,topic:open-source,language:english
 2026-05-19-Backstage Finland User Group Meetup,tech:backstage,topic:open-source,language:english
@@ -3019,7 +3019,6 @@ event_id,tag1,tag2,tag3,tag4,tag5,tag6
 2026-06-13-Microsoft Build : Localhost LIMA 2026,tech:cloud,topic:developer-tools,language:english
 2026-06-19-Charlemos de SQL Server,tech:database,topic:sql,language:english
 2026-06-27-Global Fabric Day 2026 - LIMA,tech:cloud,topic:devops,language:english
-2026-07-02-AI Engineer World's Fair 2026,tech:ai,topic:machine-learning,language:english
 2026-08-22-AWS Community Day Sudeste - Belo Horizonte,tech:cloud,topic:aws,language:portuguese
 2026-09-17-AWS Community Day CEE 2026,tech:cloud,topic:aws,language:english
 2026-09-18-M365 Twin Cities 2026,tech:productivity,topic:microsoft-365,language:english
@@ -3323,13 +3322,12 @@ event_id,tag1,tag2,tag3,tag4,tag5,tag6
 2026-12-05-OpenSource Con India 2026,topic:open-source,topic:cloud-native,topic:linux
 2026-11-14-UbuCon India 2026,tech:ubuntu,topic:open-source,topic:linux,topic:devops
 2026-10-02-Compiler tech IICT 2026,tech:compiler,topic:programming-languages,topic:software-engineering,language:english
-2026-10-12-AIE NYC 2026,tech:artificial-intelligence,topic:machine-learning,topic:deep-learning,language:english
+2026-10-12-AI Engineer NYC 2026,tech:artificial-intelligence,topic:machine-learning,topic:deep-learning,topic:ai,language:english
 2026-10-17-Devopsdays Juiz de Fora,tech:devops,topic:cloud-computing,topic:automation,language:portuguese
 2026-10-24-DevFest Callao 2026,tech:python,topic:data,topic:open-source,language:english
 2026-12-19-DevFest Cairo 2026,tech:python,topic:data,topic:open-source,language:english
 2026-10-27-Black hat India 2026,topic:cybersecurity,tech:cloud-security,tech:ai-security,topic:web-security
 2026-10-10-unKonf 2026,topic:backend,topic:frontend,topic:devops,topic:ai
-2026-10-14-AI Engineer NYC 2026,tech:ai,tech:python,topic:data,topic:open-source,language:english
 2026-10-15-OPI Summit on DPU/IPUs,tech:hardware,tech:infrastructure,topic:dpu,topic:ipu,language:english
 2026-10-20-Conversations Roadshow: London by CTO Craft,tech:leadership,topic:cto,topic:innovation,language:english
 2026-11-02-CTO Craft Con: Fintech,tech:finance,tech:leadership,topic:cto,topic:fintech,language:english
@@ -3567,7 +3565,7 @@ event_id,tag1,tag2,tag3,tag4,tag5,tag6
 2026-10-17-Azure Tour 2026 - Zaragoza,language:english,tech:cloud,topic:azure
 2026-11-03-AI Native DevCon New York 2026,language:english,tech:ai,topic:devops
 2026-11-05-DataSaturday Madrid 2026 (SQLSatMadrid),language:spanish,tech:database,topic:sqldatascience
-2026-11-10-AIE CODE Summit SF 2026,language:english,tech:ai,topic:developer
+2026-11-10-AI Engineer CODE Summit SF 2026,language:english,tech:ai,topic:ai,topic:developer,topic:machine-learning,topic:code
 2026-11-12-BADCamp 2026,language:english,tech:cloud,topic:community
 2026-11-13-VallaTech Summit 2026 (DevFest Valladolid),language:spanish,tech:devops,topic:technology
 2026-11-14-DevFest Bangkok 2026,language:english,tech:cloud,topic:developer
@@ -3609,7 +3607,6 @@ event_id,tag1,tag2,tag3,tag4,tag5,tag6
 2026-10-15-AWS Community Day Australia 2026,language:english,tech:cloud,topic:aws,topic:community
 2026-10-23-React Advanced,language:english,tech:javascript,topic:react,topic:frontend
 2026-10-31-GitHub Copilot Dev Days Newcastle 2026,language:english,tech:ai,topic:copilot,topic:development
-2026-11-12-AIE CODE Summit SF 2026,language:english,tech:ai,topic:machine-learning,topic:code
 2026-11-14-DevFest Berlin 2026,language:german,tech:cloud,topic:devops,topic:community
 2026-11-14-DevFest × SunHacks ASU 2026,language:english,tech:cloud,topic:devops,topic:community
 2026-12-12-Agile En Med Casablanca 2026,language:french,tech:agile,topic:management,topic:workshop
@@ -4087,3 +4084,157 @@ event_id,tag1,tag2,tag3,tag4,tag5,tag6
 2027-05-13-Open Data Hub Day 2027,language:english,topic:data,topic:open-data,topic:open-source
 2027-05-21-OffensiveCon27,language:german,tech:security,topic:security,topic:offensive-security
 2027-05-25-OW2con'27,language:french,topic:open-source,topic:software
+2026-11-23-GDG Palermo - Last commit of the year 2026,language:italian,tech:google,topic:developers,topic:community
+2026-11-28-AWS Student Community Day 2026,language:portuguese,tech:aws,topic:cloud,topic:students,topic:community
+2026-11-28-Sustainability in IT The Conversation Continues 2026,language:english,topic:sustainability,topic:technology,topic:community
+2026-11-28-.NET Conf 2026 Ahmedabad,language:english,tech:dotnet,topic:developers,topic:community
+2026-11-30-Global Security Bootcamp Melbourne 2026,language:english,topic:security,topic:bootcamp,topic:training
+2026-12-05-DevFest Ottawa 2026,language:english,tech:google,topic:developers,topic:ai,topic:agents,topic:security
+2026-12-05-Devfest Yola 2026,language:english,tech:google,topic:developers,topic:community
+2026-12-10-Open Compliance Summit 2026,language:english,topic:compliance,topic:security,topic:open-source
+2026-12-12-Pune DevCon 2026,language:english,topic:developers,topic:community
+2026-12-12-PyTorch Day 2026,language:chinese,tech:pytorch,topic:machine-learning,topic:open-source
+2026-12-26-DevFest Bosnia & Herzegovina 2026,language:english,tech:google,topic:developers,topic:community
+2026-12-26-AWS Community Day Lahore 2026,language:english,tech:aws,topic:cloud,topic:community
+2027-01-17-SUGCON Global Online 2027,language:english,tech:linux,topic:open-source,topic:community
+2027-01-27-eBPF Security Summit Online 2027,language:english,tech:ebpf,topic:security,topic:open-source
+2027-01-28-Code & Compliance 2027,language:english,topic:compliance,topic:security,topic:open-source
+2027-02-18-Open Source Forum 2027,language:english,topic:open-source,topic:media,topic:graphics
+2027-02-20-Global Power Platform & Agent Bootcamp NDAC Online 2027,language:english,tech:power-platform,topic:agents,topic:ai,topic:bootcamp,topic:cloud
+2027-02-27-Hamburg Python Pizza,language:german,tech:python,topic:community,topic:meetup
+2027-02-27-PyData Venice Day 2027,language:english,tech:python,topic:data,topic:data-science
+2027-03-12-DataTune 2027,language:english,topic:data,topic:data-engineering,topic:analytics
+2027-04-10-DEVJVM Barranquilla Colombia 2027,language:spanish,tech:java,topic:jvm,topic:developers
+2027-04-19-Arc of AI 2027,language:english,topic:ai,topic:machine-learning,topic:developers
+2027-04-22-Women in Tech Conference 2027,language:spanish,topic:women-in-tech,topic:community
+2027-04-22-ElixirConf EU 2027,language:english,tech:elixir,topic:programming,topic:community
+2027-06-16-AGNTSummit Sydney,language:english,topic:ai,topic:agents,topic:open-source
+2027-11-01-AGNTSummit New York City,language:english,topic:ai,topic:agents,topic:open-source
+2026-11-20-DevTalks 2026: Where AI Takes Us Next,topic:agentic-ai,topic:architecture,topic:infrastructure,topic:ai,topic:ai-coding,topic:agent-based-ai
+2026-11-21-WordCamp Bengaluru 2026,language:english,tech:wordpress,topic:web,topic:cms
+2026-11-25-NET Conf Online 2026,language:spanish,tech:dotnet,topic:programming
+2026-11-28-Microsoft Foundry Day,language:spanish,tech:microsoft,topic:ai,topic:cloud
+2026-12-05-.NET Conf GT Online 2026,language:spanish,tech:dotnet,topic:programming
+2026-12-09-Global AI Community Helsinki 2026,language:english,tech:ai,topic:ai,topic:community
+2026-12-10-.NET Conf 2026,language:english,tech:dotnet,topic:programming
+2026-12-15-Global AI Nights Sofia 2026,language:english,tech:ai,topic:ai
+2026-12-18-.NET Conf 2026,language:italian,tech:dotnet,topic:programming
+2027-01-28-FOSSapalooza 2027,language:english,tech:linux,topic:open-source,topic:community
+2027-02-19-Global Power Platform & Agent Bootcamp Polish Edition Online 2027,language:polish,tech:powerplatform,topic:ai,topic:low-code
+2027-02-19-Experience Global Power Platform & Agent Bootcamp 2027,language:english,tech:powerplatform,topic:ai,topic:low-code
+2027-02-20-Global Power Platform & Agent Bootcamp 2027,language:english,tech:powerplatform,topic:ai,topic:low-code
+2027-02-20-Global AI Bootcamp 2027,language:spanish,tech:ai,topic:ai
+2027-02-20-Global Power Platform Bootcamp Castelló de la Plana 2027,language:spanish,tech:powerplatform,topic:low-code
+2027-02-20-Global Power Platform Bootcamp Alicante 2027,language:spanish,tech:powerplatform,topic:low-code
+2027-03-05-Winterkongress 2027,language:german,tech:software-development,topic:technology
+2027-03-10-JChateau,language:french,tech:java,topic:programming
+2027-03-30-BsidesSGF 2027,language:english,tech:cybersecurity,topic:security
+2027-04-03-OWASP BASC 2027,language:english,tech:web-security,topic:security
+2027-04-13-Southwest Food Security and Technology Summit 2027,language:english,tech:agritech,topic:food-security
+2027-04-15-NODES AI Online 2027,language:english,tech:neo4j,topic:ai,topic:graph-databases
+2027-04-17-Directions North America 2027,language:english,tech:gis,topic:geospatial
+2027-04-19-foss-north 2027,language:english,tech:linux,topic:open-source
+2027-04-23-BSidesCharm 2027,language:english,tech:cybersecurity,topic:security
+2027-04-28-AGNTCon + MCPCon 2027,language:english,tech:agents,topic:ai,topic:llm
+2027-05-11-Percona Live Bay Area 2027,language:english,tech:mysql,topic:databases
+2027-05-12-Open Nexus China Featuring: AGNTSummit + KubeCon + CloudNativeCon + PyTorch Conference,language:chinese,tech:kubernetes,tech:pytorch,topic:cloud-native,topic:ai,topic:open-source
+2027-05-12-Codemotion Madrid 2027,language:spanish,tech:software-development,topic:technology
+2027-05-18-BA & Beyond Europe Luxembourg 2027,language:english,topic:business-analysis,topic:agile
+2027-05-18-BA & Beyond Europe Utrecht 2027,language:english,topic:business-analysis,topic:agile
+2027-05-20-BA & Beyond Europe Budapest 2027,language:english,tech:python,topic:business-analytics,topic:data,topic:ai
+2027-05-21-BA & Beyond Europe Cluj-Napoca 2027,language:english,tech:python,topic:business-analytics,topic:data,topic:ai
+2027-05-21-OffensiveCon 2027,language:english,topic:security,topic:offensive-security,topic:cybersecurity
+2027-05-24-BA & Beyond Europe Stockholm 2027,language:english,tech:python,topic:business-analytics,topic:data,topic:ai
+2027-05-25-BA & Beyond Europe Copenhagen 2027,language:english,tech:python,topic:business-analytics,topic:data,topic:ai
+2027-05-27-BA & Beyond Europe Mechelen 2027,language:english,tech:python,topic:business-analytics,topic:data,topic:ai
+2027-05-31-Cloudland 2027,language:english,topic:cloud,topic:devops
+2027-06-02-NTD 2027,language:english,topic:technology,topic:software
+2027-06-04-BSides Kristiansand 2027,language:english,topic:security,topic:cybersecurity
+2027-06-08-21st Silicon Saxony Days 2027,language:english,topic:semiconductors,topic:electronics
+2027-06-08-University:Future Festival 2027,language:english,topic:education,topic:higher-education,topic:digital-transformation
+2027-06-14-GopherCon Europe + HeyAI 2027,language:english,tech:go,topic:programming,topic:ai,topic:software
+2027-07-16-Security BSides CDMX 2027,language:english,topic:security,topic:cybersecurity
+2027-07-16-Homebrew Con 2027,language:english,topic:homebrewing,topic:beer
+2027-07-22-Scenic City Summit 2027,language:english,topic:technology,topic:business,topic:innovation
+2027-08-02-Visual Studio Live! & Artificial Intelligence Live! 2027,language:english,tech:visual-studio,tech:dotnet,topic:ai,topic:software
+2027-08-09-TechMentor & Cybersecurity Live 2027,language:english,topic:cybersecurity,topic:technology
+2027-09-09-Open Nexus India Featuring: AGNTSummit + KubeCon + CloudNativeCon + Open Source Summit + PyTorch Conference,language:english,tech:kubernetes,tech:pytorch,topic:cloud-native,topic:open-source,topic:ai
+2027-11-09-AGNTSummit Tokyo,language:english,topic:ai,topic:agents
+2027-11-17-AGNTSummit Nairobi,language:english,topic:ai,topic:agents
+2028-12-11-KubeCon + CloudNativeCon North America 2028,language:english,tech:kubernetes,topic:cloud-native,topic:open-source
+2026-11-20-Africa DevOps Summit 2026,language:english,tech:devops,topic:cloud,topic:automation
+2026-11-21-DevFest Ismailia 2026,language:english,tech:android,topic:ai,topic:agents
+2026-11-28-EnsaïmadaConf - DevFest Mallorca 2026,language:spanish,tech:android,topic:ai,topic:cloud
+2026-11-29-DevFest Niamey 2026,language:french,tech:android,topic:ai,topic:agriculture
+2026-12-05-Devfest Giza 2026,language:english,tech:android,topic:ai,topic:cloud
+2026-12-05-DevFest Munich 2026,language:english,tech:android,topic:ai,topic:cloud
+2026-12-08-GDG Aix DevFest 2026,language:french,tech:android,topic:ai,topic:cloud
+2026-12-09-DevFest Kırklareli'26,language:turkish,tech:android,topic:ai,topic:cloud
+2026-12-11-🚀 DevFest Santander 2026,language:spanish,tech:android,topic:ai,topic:cloud
+2026-12-12-DevFest Athens 2026,language:greek,tech:android,topic:ai,topic:cloud
+2026-12-12-DevFest Aktobe 2026,language:english,tech:android,topic:ai,topic:cloud
+2026-12-12-DevFest Aswan'26,language:english,tech:android,topic:ai,topic:cloud
+2026-12-12-DevFest Al Mansura 26,language:arabic,tech:android,topic:ai,topic:inclusion
+2026-12-17-Dev Fest Essen,language:german,tech:android,topic:ai,topic:cloud
+2026-12-18-DevFest Menorca 2026,language:spanish,tech:android,topic:ai,topic:cloud
+2026-12-26-DevFest Sana'a 2026,language:arabic,tech:android,topic:ai,topic:cloud
+2027-10-27-OffensiveCon27 - Tokyo,language:english,topic:security,topic:offensive-security,topic:ctf
+2026-11-23-BeNeLux Power 2026,language:english,tech:power-bi,topic:business-intelligence
+2026-12-02-Oh My Hack,language:english,tech:security,topic:cybersecurity
+2026-12-12-DevFest in the Cloud,language:english,tech:cloud,topic:developers
+2027-01-14-Upstream,language:english,tech:cloud,topic:data
+2027-03-17-Enterprise Private AI UAE,language:english,tech:ai,topic:enterprise,topic:private-ai
+2027-04-21-CityAI by CityJS Conference,language:english,tech:javascript,topic:ai,topic:web
+2027-04-21-CityJS 2027,language:english,tech:javascript,topic:web
+2027-05-05-Enterprise AI Summit,language:english,tech:ai,topic:enterprise
+2027-05-14-Day of Data 2027,language:english,tech:data,topic:data-science
+2027-06-14-webinale Berlin,language:english,tech:web,topic:web-development
+2027-06-24-AWS Community Summit Birmingham 2027,language:english,tech:aws,topic:cloud
+2027-08-09-JuliaCon 2027,language:english,tech:julia,topic:programming
+2027-02-05-DevFest Stockholm,language:english,tech:android,tech:google,topic:development,topic:mobile
+2027-04-09-BSides OT UK 2027,language:english,tech:security,topic:security,topic:operational-technology
+2027-05-12-PyCon US 2027,language:english,tech:python,topic:python,topic:open-source
+2027-06-13-Berlin Buzzwords 2027,language:english,tech:architecture,topic:software-architecture,topic:design
+2026-11-28-Kubernetes Community Days KCD Hangzhou 2026,language:chinese,tech:kubernetes,topic:cloud-native,topic:open-source
+2026-12-05-DevFest Politechnika Warszawska,language:polish,tech:android,topic:developers,topic:open-source
+2026-12-12-DevFest Kigali 2026 Women in Tech,language:english,tech:android,topic:women-in-tech,topic:developers
+2026-12-12-GDG Urgench DevFest 2026,language:uzbek,tech:android,topic:developers,topic:open-source
+2026-12-26-.NET Conf 2026,language:english,tech:dotnet,topic:developers,topic:open-source
+2027-01-30-F.E.X Edition 1 2027,language:english,topic:developers,topic:technology
+2027-04-13-TrustSecAI 2027,language:english,tech:ai,topic:security,topic:trust
+2027-05-01-Boise Code Camp 2027,language:english,topic:developers,topic:community
+2027-05-13-GeeCON,language:english,tech:java,topic:developers,topic:open-source
+2027-05-18-Devopsdays Baltimore,language:english,tech:devops,topic:operations,topic:community
+2027-05-20-Tech Lead Conference 2027,language:english,topic:tech-lead,topic:leadership,topic:developers
+2027-09-30-AWS Community Summit 2027,language:english,tech:aws,topic:cloud,topic:community
+2027-10-22-Devopsdays bogota,language:spanish,tech:devops,topic:operations,topic:community
+2027-11-01-Arcasiles Community Talks 2027,language:spanish,topic:community,topic:technology
+2027-03-09-FOSSASIA PGDay 2027,topic:postgresql,topic:database
+2027-03-08-FOSSASIA Summit 2027 ,tech:opensource,topic:ai,topic:cybersecurity,topic:hardware,topic:web3
+2024-06-25-AI Engineer World's Fair 2024,topic:ai,topic:machine-learning,language:english
+2025-02-19-AI Engineer Summit 2025,tech:agents,topic:ai,topic:agents,language:english
+2025-11-19-AIE CODE Summit NYC 2025,topic:ai,topic:agents,language:english
+2026-04-08-AI Engineer Europe 2026,topic:ai,topic:software-engineering,language:english
+2023-10-08-AI Engineer Summit,topic:ai,language:english
+2026-04-20-AI Engineer Miami 2026,topic:ai,language:english
+2026-05-15-AI Engineer Singapore 2026,topic:ai,language:english
+2026-06-03-AI Engineer Melbourne 2026,topic:ai,language:english
+2026-09-23-AI Engineer Paris 2026,topic:ai,language:english
+2026-11-05-AI Engineer Shanghai 2026,topic:ai,language:english
+2026-12-12-DevFest Kenitra 2026,language:french,tech:android,tech:cloud,tech:web,topic:mobile,topic:open-source
+2026-12-20-GDG DevFest Surat 2026,language:english,tech:android,tech:cloud,tech:web,topic:mobile,topic:open-source
+2027-06-10-TechReady 2027,topic:artificial-intelligence,topic:cloud,topic:agentic-coding,topic:ai-coding,topic:agentic-ai,topic:agent
+2027-03-18-Umedev 2027,language:english,tech:web,topic:development
+2027-12-06-Open Source Summit Japan 2027,language:english,tech:linux,topic:open-source
+2027-12-09-Open Compliance Summit 2027,language:english,topic:compliance,topic:open-source
+2026-12-12-GDG Maseru DevFest,language:english,tech:android,tech:web,topic:developers,topic:open-source
+2027-09-20-Embedded Open Source Summit Europe,language:english,tech:embedded,topic:open-source,topic:linux
+2026-12-12-DevFest Denizli'26,language:turkish,tech:android,topic:developer,topic:google
+2027-03-25-Agile Niort,language:french,topic:agile,topic:software-development
+2027-04-13-NLUUG spring event 2026,language:dutch,tech:linux,topic:open-source,topic:unix
+2027-05-17-Embedded Open Source Summit North America,language:english,tech:embedded,topic:open-source,topic:linux
+2026-12-08-Advanced Computing User Day 2026,language:english,tech:high-performance-computing,topic:research
+2026-12-15-GDG TECHMAS 2026,language:english,tech:android,tech:google,topic:developers
+2026-12-19-DevFest Morocco 26,language:english,tech:android,tech:google,topic:developers
+2027-03-18-Agile France 2027,language:english,topic:agile,topic:software-development
+2027-10-27-OffensiveCon Tokyo 2027,language:english,tech:security,topic:offensive-security

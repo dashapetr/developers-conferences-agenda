@@ -1,5 +1,5 @@
-import React, { useState, useCallback, useContext, useEffect, useMemo } from 'react';
-import { useSearchParams } from "react-router-dom";
+import React, { useState, useCallback, useContext, useEffect, useMemo, useRef } from 'react';
+import { useNavigationType, useSearchParams } from "react-router-dom";
 
 import { Filter, FilterX } from 'lucide-react';
 
@@ -13,28 +13,132 @@ import { useTranslation } from 'contexts/LanguageContext';
 
 import 'styles/Filters.css';
 import { FilterContext } from 'contexts/FilterContext';
+import { getFilterParamKeys, hasActiveFilters } from './Filters.utils';
+
+const QUERY_UPDATE_DELAY_MS = 250;
 
 const Filters = ({ view }) => {
   const context = useContext(FilterContext);
   const { t } = useTranslation();
   const { tagsVisible } = useTagsVisibility();
   const [searchParams, setSearchParams] = useSearchParams(context.searchParams);
+  const navigationType = useNavigationType();
+  const urlQuery = searchParams.get('query') || '';
+  const [queryValue, setQueryValue] = useState(urlQuery);
   const [open, setOpen] = useState(context.open);
+  const queryUpdateTimeoutRef = useRef(null);
+  const pendingQueryUpdatesRef = useRef(new Map());
+  const filtersRef = useRef(null);
+  const filtersToggleRef = useRef(null);
+  const setSearchParamsRef = useRef(setSearchParams);
+  const navigationTypeRef = useRef(navigationType);
+  setSearchParamsRef.current = setSearchParams;
+  navigationTypeRef.current = navigationType;
+
+  const clearQueryUpdateTimeout = useCallback(() => {
+    if (queryUpdateTimeoutRef.current !== null) {
+      clearTimeout(queryUpdateTimeoutRef.current);
+      queryUpdateTimeoutRef.current = null;
+    }
+  }, []);
 
   useEffect(() => {
     context.searchParams = searchParams;
     context.open = open;
   }, [searchParams, open]);
 
+  // Sync external navigation, but do not let our own debounced URL updates
+  // overwrite newer text while a route render is still pending.
+  useEffect(() => {
+    const pendingUpdates = pendingQueryUpdatesRef.current;
+    const pendingCount = pendingUpdates.get(urlQuery) || 0;
+
+    if (navigationTypeRef.current === 'REPLACE' && pendingCount > 0) {
+      if (pendingCount === 1) {
+        pendingUpdates.delete(urlQuery);
+      } else {
+        pendingUpdates.set(urlQuery, pendingCount - 1);
+      }
+      return;
+    }
+
+    clearQueryUpdateTimeout();
+    pendingUpdates.clear();
+    setQueryValue(urlQuery);
+  }, [urlQuery, clearQueryUpdateTimeout]);
+
+  useEffect(() => clearQueryUpdateTimeout, [clearQueryUpdateTimeout]);
+
+  // Close the panel when clicking outside it or pressing Escape.
+  // Only the panel visibility changes: filter values live in the URL and the
+  // query text stays in local state, so everything entered is kept.
+  useEffect(() => {
+    if (!open) return undefined;
+
+    const isInsidePanel = (target) => {
+      if (!(target instanceof Node)) return false;
+      if (filtersRef.current && filtersRef.current.contains(target)) return true;
+      // react-select renders its dropdown menu in a portal on document.body.
+      return Boolean(target instanceof Element && target.closest('.filter-ms__menu-portal'));
+    };
+
+    const handlePointerDown = (event) => {
+      if (!isInsidePanel(event.target)) setOpen(false);
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key !== 'Escape') return;
+      // Let an open dropdown menu consume Escape before closing the panel.
+      if (document.querySelector('.filter-ms__menu')) return;
+      // Move focus out of the controls that are about to slide off-screen,
+      // otherwise typing keeps editing an invisible filter field.
+      if (filtersRef.current?.contains(document.activeElement)) {
+        filtersToggleRef.current?.focus({ preventScroll: true });
+      }
+      setOpen(false);
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    // Capture phase: react-select removes its menu from the DOM in the same
+    // keydown, so check for an open dropdown before React handles the event.
+    document.addEventListener('keydown', handleKeyDown, true);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown, true);
+    };
+  }, [open]);
+
+  // Update the visible text immediately and debounce expensive route renders.
+  const handleQueryChange = useCallback((value) => {
+    setQueryValue(value);
+    clearQueryUpdateTimeout();
+    queryUpdateTimeoutRef.current = setTimeout(() => {
+      const pendingUpdates = pendingQueryUpdatesRef.current;
+      pendingUpdates.set(value, (pendingUpdates.get(value) || 0) + 1);
+      setSearchParamsRef.current(currentSearchParams => {
+        const next = new URLSearchParams(currentSearchParams);
+        if (value) {
+          next.set('query', value);
+        } else {
+          next.delete('query');
+        }
+        return next;
+      }, { replace: true });
+      queryUpdateTimeoutRef.current = null;
+    }, QUERY_UPDATE_DELAY_MS);
+  }, [clearQueryUpdateTimeout]);
+
   const search = Object.fromEntries(searchParams)
+  const filtersActive = hasActiveFilters(search)
+  const filtersTitle = `${open ? t('filters.close') : t('filters.open')}${filtersActive ? ' (Filters active)' : ''}`
 
   const updateParams = useCallback((updates) => {
-    const current = Object.fromEntries(searchParams);
-    const next = { ...current, ...updates };
-    // Remove empty keys
-    Object.keys(next).forEach(k => {
-      if (next[k] === '' || next[k] === null || next[k] === undefined) {
-        delete next[k];
+    const next = new URLSearchParams(searchParams);
+    Object.entries(updates).forEach(([key, value]) => {
+      if (value === '' || value === null || value === undefined) {
+        next.delete(key);
+      } else {
+        next.set(key, String(value));
       }
     });
     setSearchParams(next);
@@ -125,36 +229,16 @@ const Filters = ({ view }) => {
 
   // Clear All Filters
   const handleClearAll = useCallback(() => {
-    const cleared = {}
-    // Keep non-filter params (view-related)
-    const filterKeys = new Set()
-    const allDims = [...TAG_FILTER_CONFIG.allowed, 'country', 'region']
-    allDims.forEach(dim => {
-      filterKeys.add(dim)
-      filterKeys.add(`${dim}_not`)
-      filterKeys.add(`${dim}_mode`)
-    })
-    filterKeys.add('tags')
-    filterKeys.add('online')
-    filterKeys.add('inPerson')
-    filterKeys.add('notOnline')
-    filterKeys.add('closedCaptions')
-    filterKeys.add('scholarship')
-    filterKeys.add('sponsoring')
-    filterKeys.add('callForPapers')
-    filterKeys.add('favorites')
-    filterKeys.add('query')
-    filterKeys.add('untilDate')
-    filterKeys.add('minAttendees')
-    filterKeys.add('cfpStatus')
-
-    Object.keys(search).forEach(k => {
-      if (!filterKeys.has(k)) {
-        cleared[k] = search[k]
-      }
-    })
+    clearQueryUpdateTimeout();
+    pendingQueryUpdatesRef.current.clear();
+    setQueryValue('');
+    // Clear filter keys from the live URLSearchParams so repeated and empty
+    // values of unrelated parameters are preserved as-is.
+    const cleared = new URLSearchParams(searchParams)
+    const filterKeys = getFilterParamKeys()
+    filterKeys.forEach(key => cleared.delete(key))
     setSearchParams(cleared)
-  }, [search, setSearchParams])
+  }, [searchParams, setSearchParams, clearQueryUpdateTimeout])
 
   // Country and Region options for FilterMultiSelect
   const countryOptions = useMemo(() => {
@@ -165,21 +249,36 @@ const Filters = ({ view }) => {
     return regionNames.map(r => ({ value: r, label: r }))
   }, [regionNames])
 
+  const toggleOpen = useCallback(() => {
+    setOpen(current => !current);
+  }, []);
+
+  const handleToggleKeyDown = useCallback((event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    setOpen(current => !current);
+  }, []);
+
   return (
-    <div className={"filters " + (open ? 'open' : 'closed')}>
+    <div className={"filters " + (open ? 'open' : 'closed')} ref={filtersRef}>
       <div
+        aria-controls='filters-panel'
+        aria-expanded={open}
+        aria-label={filtersTitle}
         className='filters-header'
-        onClick={() => {
-          if (open) {
-            setOpen(false);
-            return;
-          }
-          setOpen(true);
-        }}
-        title={open ? t('filters.close') : t('filters.open')}
+        onClick={toggleOpen}
+        onKeyDown={handleToggleKeyDown}
+        ref={filtersToggleRef}
+        role='button'
+        tabIndex={0}
+        title={filtersTitle}
       >
-        <div className='filters-icon'>{open ? <FilterX size="42px" /> : <Filter size="42px" />}</div>
+        <div className='filters-icon'>
+          {open ? <FilterX size="42px" /> : <Filter size="42px" />}
+          {filtersActive ? <span className='filters-active-indicator' aria-hidden='true' /> : null}
+        </div>
         <span className='filters-title'>{t('filters.title')}</span>
+        <span className='sr-only' aria-live='polite'>{filtersActive ? 'Filters active' : ''}</span>
       </div>
 
       <div className='tags-toggle-container'>
@@ -190,10 +289,10 @@ const Filters = ({ view }) => {
         <FavoritesToggle />
       </div>
 
-      <div className='filters-content'>
+      <div className='filters-content' id='filters-panel'>
         <div className='filtersItem'>
           <label htmlFor='filter-query'>{t('filters.query')}</label>
-          <input id='filter-query' onChange={(e) => onChange('query', e.target.value)} placeholder={t('filters.searchPlaceholder')} type='text' value={search.query || ''} />
+          <input id='filter-query' onChange={(e) => handleQueryChange(e.target.value)} placeholder={t('filters.searchPlaceholder')} type='text' value={queryValue} />
         </div>
 
         {tagsVisible ? <>
@@ -287,6 +386,11 @@ const Filters = ({ view }) => {
             <label htmlFor='filter-sponsoring'>{t('filters.sponsoring')}</label>
           </div> : ''}
 
+          {['list', 'calendar', 'map'].includes(view) ? <div className='filtersItem'>
+            <input checked={search.recordings === 'true'} id='filter-recordings' onChange={(e) => onChange('recordings', e.target.checked ? 'true' : '')} type='checkbox' />
+            <label htmlFor='filter-recordings'>{t('filters.recordings')}</label>
+          </div> : null}
+
           <div className='filtersItem'>
             <input checked={search.online == 'true'} id='filter-online' onChange={(e) => onChange('online', e.target.checked)} type='checkbox' />
             <label htmlFor='filter-online'>{t('filters.online')}</label>
@@ -294,7 +398,7 @@ const Filters = ({ view }) => {
 
           <div className='filtersItem'>
             <input checked={search.inPerson == 'true'} id='filter-in-person' onChange={(e) => onChange('inPerson', e.target.checked)} type='checkbox' />
-            <label htmlFor='filter-in-person'>In Person</label>
+            <label htmlFor='filter-in-person'>{t('filters.inPerson')}</label>
           </div>
 
           <div className='filtersItem'>

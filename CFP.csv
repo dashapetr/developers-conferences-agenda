@@ -370,7 +370,7 @@ event_id,duration1,duration2,duration3,duration4,duration5,duration6
 2026-10-11-JavaCro'26,talk:45
 2026-10-12-Dev With AI,talk:10,talk:20
 2026-10-12-dataMinds Connect 2026,talk:60,talk:90
-2026-10-12-AIE NYC 2026,talk:10,talk:20,talk:55,workshop:120
+2026-10-12-AI Engineer NYC 2026,talk:10,talk:20,talk:55,workshop:120
 2026-10-13-Experts Live Sweden 2026,talk:30,talk:50
 2026-10-13-DNN Virtual Summit 2026,talk:55
 2026-10-13-BazelCon,talk:30
@@ -684,7 +684,7 @@ event_id,duration1,duration2,duration3,duration4,duration5,duration6
 2026-09-28-BSides YXE,talk:30
 2026-12-03-Write the Docs Australia,talk:30
 2026-11-05-DataSaturday Madrid 2026 (SQLSatMadrid),talk:45,workshop:120,workshop:240
-2026-11-10-AIE CODE Summit SF 2026,talk:10,talk:20,talk:55,workshop:120
+2026-11-10-AI Engineer CODE Summit SF 2026,talk:10,talk:20,talk:55,workshop:120
 2026-12-08-Cyber AI & Automation Summit 2026,talk:45
 2027-02-02-Fabric February 2027,talk:45,workshop:full-day
 2027-03-08-FABCON 2027 & SQLCON 2027 - WORKSHOPS,workshop:full-day
@@ -854,3 +854,44 @@ event_id,duration1,duration2,duration3,duration4,duration5,duration6
 2027-03-12-DataTune 2027,talk:60
 2027-04-22-Women in Tech Conference 2027,talk:15,talk:30
 2027-04-22-ElixirConf EU 2027,talk:40
+2026-11-27-DevFest Budapest 2026 - On Campus Conference,talk:15,talk:30,workshop:60
+2026-04-08-CityJS London,workshop:180
+2027-02-19-Global Power Platform & Agent Bootcamp Polish Edition Online 2027,talk:40,talk:45
+2027-04-03-OWASP BASC 2027,talk:45
+2027-04-23-BSidesCharm 2027,workshop:full-day
+2027-05-11-Percona Live Bay Area 2027,talk:30
+2027-05-18-BA & Beyond Europe Luxembourg 2027,talk:20,talk:40,workshop:150
+2027-05-18-BA & Beyond Europe Utrecht 2027,talk:20,talk:40,workshop:150
+2027-05-20-BA & Beyond Europe Budapest 2027,talk:20,talk:40,workshop:150
+2027-05-21-BA & Beyond Europe Cluj-Napoca 2027,talk:20,talk:40,workshop:150
+2027-05-24-BA & Beyond Europe Stockholm 2027,talk:20,talk:40,workshop:150
+2027-05-25-BA & Beyond Europe Copenhagen 2027,talk:20,talk:40,workshop:150
+2027-05-27-BA & Beyond Europe Mechelen 2027,talk:20,talk:40,workshop:150
+2027-05-31-Cloudland 2027,talk:30
+2027-06-02-NTD 2027,talk:5,talk:24,talk:30,workshop:240
+2027-06-04-BSides Kristiansand 2027,talk:20,talk:40
+2027-06-08-21st Silicon Saxony Days 2027,talk:10
+2027-07-16-Homebrew Con 2027,talk:60
+2027-07-22-Scenic City Summit 2027,talk:45,talk:90
+2027-08-02-Visual Studio Live! & Artificial Intelligence Live! 2027,talk:75
+2027-10-27-OffensiveCon27 - Tokyo,talk:60
+2026-10-15-X-Ops Conference Dubai,talk:420
+2026-11-19-X-Ops Conference Madrid,talk:420
+2026-11-21-DevFest Yaoundé 2026,talk:15
+2027-01-14-Upstream,talk:45
+2027-06-24-AWS Community Summit Birmingham 2027,talk:30
+2027-08-09-JuliaCon 2027,talk:30
+2027-02-05-DevFest Stockholm,talk:30
+2027-04-09-BSides OT UK 2027,talk:20,talk:40
+2027-03-09-FOSSASIA PGDay 2027,talk:5,talk:15,talk:25
+2027-09-30-AWS Community Summit 2027,talk:30
+2026-05-26-WeAreDevelopers Conference 2026 - India,talk:60
+2026-11-25-WeAreDevelopers Conference India,talk:60
+2027-04-28-Spring I/O,talk:50,workshop:120
+2027-06-10-TechReady 2027,talk:20,talk:40
+2027-03-25-Agile Niort,talk:55
+2026-06-17-Devoxx Poland,talk:15,talk:25,talk:30,talk:50,talk:60,talk:180
+2026-12-08-Advanced Computing User Day 2026,talk:15
+2027-02-02-Quarkus:Dev,talk:45
+2027-05-28-NG Baguette Conf 2027,talk:15,talk:30
+2027-03-14-Maintainer Summit: KubeCon + CloudNativeCon Europe 2027,talk:180
